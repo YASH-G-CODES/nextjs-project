@@ -1,6 +1,6 @@
 "use client";
 import React, {useState} from "react";
-import { IoIosClose } from "react-icons/io";
+import { IoClose } from "react-icons/io5";
 export default function BannerSection() {
 
   let [modal,setModal] = useState(false);
@@ -24,7 +24,7 @@ export default function BannerSection() {
             onClick={()=>setModal(false)}
             className="absolute top-0 right-0 text-gray-500 hover:text-gray-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
               
-              <IoIosClose />
+              <IoClose />
             </button>
           </h2>
           <div className="mb-4">
