@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function () {
+export default function ProductCard() {
   return (
     <figure className="bg-white rounded-lg shadow-md p-4 ">
       <div className="items-center text-center justify-center  ">
@@ -12,8 +12,11 @@ export default function () {
         <h3> Y1</h3>
         <p>Lorem ipsum dolor sit amet.</p>
 
-        <button className="bg-brand text-black px-4 py-4 rounded border-8">
-          Read More
+        <button
+          type="button"
+          className="mt-5 inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm"
+        >
+          View Project <span aria-hidden="true">→</span>
         </button>
       </div>
     </figure>

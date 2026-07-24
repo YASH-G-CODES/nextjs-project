@@ -1,8 +1,10 @@
 "use client"
 import Link from 'next/link';
-import React from 'react';
+import React, { useState } from 'react';
 
 export default function Header() {
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
   return (
     <div>
       <>
@@ -58,8 +60,11 @@ export default function Header() {
           <li>
             <button
               id="dropdownNvbarButton"
-              data-dropdown-toggle="dropdownNavbar"
+              type="button"
+              onClick={() => setIsDropdownOpen((isOpen) => !isOpen)}
               className="flex items-center justify-between w-full py-2 px-3 rounded font-medium text-heading md:w-auto hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0"
+              aria-expanded={isDropdownOpen}
+              aria-controls="dropdownNavbar"
             >
               Dropdown
               <svg
@@ -83,7 +88,7 @@ export default function Header() {
             {/* Dropdown menu */}
             <div
               id="dropdownNavbar"
-              className="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44"
+              className={`${isDropdownOpen ? "block" : "hidden"} z-10 mt-2 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44 md:absolute`}
             >
               <ul
                 className="p-2 text-sm text-body font-medium"
@@ -92,6 +97,7 @@ export default function Header() {
                 <li>
                   <Link
                     href={'/dropdown'}
+                    onClick={() => setIsDropdownOpen(false)}
                     className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
                   >
                     Dashboard
@@ -100,6 +106,7 @@ export default function Header() {
                 <li>
                   <Link
                     href={'/dropdown'}
+                    onClick={() => setIsDropdownOpen(false)}
                     className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
                   >
                     Settings
@@ -108,6 +115,7 @@ export default function Header() {
                 <li>
                   <Link
                     href={'/dropdown'}
+                    onClick={() => setIsDropdownOpen(false)}
                     className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
                   >
                     Earnings
@@ -116,6 +124,7 @@ export default function Header() {
                 <li>
                   <Link
                     href={'/dropdown'}
+                    onClick={() => setIsDropdownOpen(false)}
                     className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
                   >
                     Sign out
@@ -133,20 +142,20 @@ export default function Header() {
             </Link>
           </li>
           <li>
-            <a
-              href="#"
+            <Link
+              href={'/pricing'}
               className="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent"
             >
               Pricing
-            </a>
+            </Link>
           </li>
           <li>
-            <a
-              href="#"
+            <Link
+              href={'/contact'}
               className="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent"
             >
               Contact
-            </a>
+            </Link>
           </li>
         </ul>
       </div>

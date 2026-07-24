@@ -15,7 +15,12 @@ export default function ProductCard2() {
 
       
       
-      <button className='bg-brand text-black px-4 py-4 rounded border-8'>Read More</button>
+      <button
+        type="button"
+        className="mt-5 inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm"
+      >
+        View Project <span aria-hidden="true">→</span>
+      </button>
 
 
    </div> 
